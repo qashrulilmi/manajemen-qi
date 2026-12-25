@@ -1,0 +1,23 @@
+{
+  "name": "Qashrul Ilmi \u2014 Portal Database",
+  "short_name": "Qashrul Ilmi",
+  "description": "Portal Manajemen Database Lembaga Pendidikan Bahasa Arab Qashrul Ilmi",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F4F0EB",
+  "theme_color": "#1A1D46",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
