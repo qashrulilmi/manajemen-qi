@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Qashrul Ilmi — Sistem Database Lembaga</title>
+  <title>Manajemen Qashrul Ilmi</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -211,12 +211,93 @@
     .checkin-box { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; }
     .role-chk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; margin-top: 4px; }
     .role-chk-item { display: flex; align-items: center; gap: 6px; font-size: 12px; padding: 4px 8px; border: 1px solid var(--border); border-radius: 8px; background: #fff; cursor: pointer; }
+
+    /* === FREEZE HEADER & MENU + CLEAN FRIENDLY THEME === */
+    :root {
+      --bg: #F6F4F1;
+      --surface: #FAF8F6;
+      --border: #E6E1DC;
+    }
+    body { background: var(--bg) !important; color: #1E2438 !important; font-feature-settings: "cv02","cv03","cv04","cv11"; }
+    #app-view > header {
+      position: sticky !important;
+      top: 0 !important;
+      z-index: 1000 !important;
+      box-shadow: 0 2px 12px rgba(26, 29, 70, 0.16) !important;
+    }
+    #nav-tabs.tabs {
+      position: sticky !important;
+      top: var(--hdr-height, 58px) !important;
+      z-index: 950 !important;
+      background: rgba(246, 244, 241, 0.96) !important;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      margin: 0 -16px 16px -16px !important;
+      padding: 10px 16px !important;
+      border-bottom: 1px solid #E2DCD5 !important;
+      box-shadow: 0 4px 12px rgba(26, 29, 70, 0.05) !important;
+    }
+    .tab-btn {
+      background: #FFFFFF !important;
+      color: #2B3058 !important;
+      border: 1px solid #E0DAD3 !important;
+      border-radius: 10px !important;
+      padding: 8px 13px !important;
+      font-weight: 600 !important;
+      transition: all 0.15s ease !important;
+    }
+    .tab-btn:hover { background: #F0ECE7 !important; border-color: #C9C1B8 !important; }
+    .tab-btn.active {
+      background: #1A1D46 !important;
+      color: #FFFFFF !important;
+      border-color: #1A1D46 !important;
+      box-shadow: 0 3px 10px rgba(26, 29, 70, 0.22) !important;
+    }
+    .card {
+      background: #FFFFFF !important;
+      border: 1px solid #EAE5DF !important;
+      border-radius: 16px !important;
+      box-shadow: 0 1px 3px rgba(26,29,70,0.04), 0 6px 18px rgba(26,29,70,0.035) !important;
+      padding: 20px !important;
+    }
+    .card h2 {
+      font-size: 16px !important;
+      color: #1A1D46 !important;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #F0ECE7;
+      margin-bottom: 14px !important;
+    }
+    label { font-size: 12.5px !important; font-weight: 600 !important; color: #4A4E69 !important; margin-bottom: 4px !important; }
+    input, select, textarea {
+      border: 1px solid #D9D3CC !important;
+      border-radius: 10px !important;
+      background: #FFFFFF !important;
+      color: #1E2438 !important;
+      transition: border-color 0.15s, box-shadow 0.15s !important;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none !important;
+      border-color: #1A1D46 !important;
+      box-shadow: 0 0 0 3px rgba(26, 29, 70, 0.11) !important;
+    }
+    tbody tr:hover td { background: #FAF8F5; }
+    th { background: #F4F0EB !important; color: #1A1D46 !important; font-weight: 700 !important; letter-spacing: 0.2px; }
+    .btn { border-radius: 10px !important; font-weight: 600 !important; transition: transform 0.08s, box-shadow 0.15s, opacity 0.15s !important; }
+    .btn:active { transform: scale(0.98); }
+    .stat-card { border-radius: 14px !important; border: 1px solid #ECE7E2 !important; }
+    @media (max-width: 640px) {
+      #nav-tabs.tabs { margin: 0 -10px 12px -10px !important; padding: 8px 10px !important; max-height: 60vh; overflow-y: auto; }
+      .card { padding: 14px !important; border-radius: 14px !important; }
+    }
+    @media print {
+      #app-view > header, #nav-tabs.tabs { position: static !important; box-shadow: none !important; }
+    }
   </style>
   <meta name="theme-color" content="#1A1D46">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Qashrul Ilmi">
+  <meta name="apple-mobile-web-app-title" content="Manajemen Qashrul Ilmi">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
   <link rel="shortcut icon" type="image/png" href="favicon.png">
@@ -227,7 +308,7 @@
   <!-- LOGIN VIEW -->
   <div id="login-view" class="login-wrap">
     <div class="login-card">
-      <h1>Qashrul Ilmi</h1>
+      <h1>Manajemen Qashrul Ilmi</h1>
       <p>Portal Database Lembaga Pendidikan Bahasa Arab berbasis Nahwu dan Shorof.</p>
       <div>
         <div style="margin-bottom: 12px;">
@@ -253,7 +334,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
         </button>
         <img id="hdr-logo" class="brand-logo hidden" alt="Logo">
-        <span>Qashrul Ilmi</span>
+        <span>Manajemen Qashrul Ilmi</span>
         <span id="header-role" class="role-badge"></span>
         <span id="sync-bar" class="hidden">Menyinkronkan...</span>
       </div>
@@ -371,9 +452,9 @@
     });
 
     const MEM_STORE = {};
-    function safeGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return MEM_STORE[k] || ''; } }
-    function safeSet(k, v) { MEM_STORE[k] = v; try { sessionStorage.setItem(k, v); } catch (e) {} }
-    function safeDel(k) { delete MEM_STORE[k]; try { sessionStorage.removeItem(k); } catch (e) {} }
+    function safeGet(k) { try { return localStorage.getItem(k) || sessionStorage.getItem(k) || ''; } catch (e) { return MEM_STORE[k] || ''; } }
+    function safeSet(k, v) { MEM_STORE[k] = v; try { localStorage.setItem(k, v); sessionStorage.setItem(k, v); } catch (e) {} }
+    function safeDel(k) { delete MEM_STORE[k]; try { sessionStorage.removeItem(k); localStorage.removeItem(k); } catch (e) {} }
 
     let TOKEN = safeGet('lms_token') || '';
     let DB = null;
@@ -501,6 +582,7 @@
       document.getElementById('header-role').textContent = DB.user.role || '-';
       applyLogoUI();
       buildNavForRole(DB.user.role);
+      if (typeof syncStickyHeaderOffset === 'function') setTimeout(syncStickyHeaderOffset, 40);
       if (typeof renderNotifBadge === 'function') renderNotifBadge();
       if (typeof startRealtimePolling === 'function') startRealtimePolling();
     }
@@ -3783,6 +3865,17 @@
     }
     window.__S2B_6 = true;
     window.__S2B = true;
+  </script>
+
+  <script>
+    function syncStickyHeaderOffset() {
+      const hdr = document.querySelector('#app-view > header');
+      if (hdr) {
+        document.documentElement.style.setProperty('--hdr-height', hdr.offsetHeight + 'px');
+      }
+    }
+    window.addEventListener('resize', syncStickyHeaderOffset);
+    window.addEventListener('load', function() { setTimeout(syncStickyHeaderOffset, 80); });
   </script>
 </body>
 </html>
